@@ -5,6 +5,8 @@
 <p align="center">Official Dart clients for the Crossly API: list once, sell across every marketplace, read orders, manage inventory and verify signed webhooks.</p>
 <p align="center">
   <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/official-sdk.svg" alt="Official Crossly SDK" height="28"></a><br>
+  <a href="https://pub.dev/packages/crossly"><img src="https://img.shields.io/pub/v/crossly" alt="pub.dev crossly"></a>
+  <a href="https://pub.dev/packages/crossly_buyer"><img src="https://img.shields.io/pub/v/crossly_buyer" alt="pub.dev crossly_buyer"></a>
   <a href="https://github.com/crossly-dev/crossly-dart/actions/workflows/ci.yml"><img src="https://github.com/crossly-dev/crossly-dart/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/crossly-dev/crossly-dart/actions/workflows/release.yml"><img src="https://github.com/crossly-dev/crossly-dart/actions/workflows/release.yml/badge.svg" alt="Release"></a>
   <a href="https://github.com/crossly-dev/crossly-dart/blob/main/LICENSE"><img src="https://img.shields.io/github/license/crossly-dev/crossly-dart" alt="License"></a>

@@ -3,7 +3,7 @@
 #
 
 name: 'crossly'
-version: '0.4.1'
+version: '0.4.2'
 description: 'Crossly seller API client for Dart (generated from the OpenAPI spec)'
 homepage: 'https://github.com/crossly-dev/crossly-dart'
 repository: https://github.com/crossly-dev/crossly-dart/tree/main/seller
