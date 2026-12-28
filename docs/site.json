@@ -1,0 +1,27 @@
+{
+  "repo": "https://github.com/crossly-dev/crossly-dart",
+  "pages": "doc",
+  "readme": "API.md",
+  "registry": "pub.dev",
+  "models": {
+    "files": "lib/model/*/*.dart",
+    "declares": "^class (\\w+)"
+  },
+  "examples": true,
+  "sides": {
+    "seller": {
+      "package": "crossly",
+      "url": "https://pub.dev/packages/crossly",
+      "install": "dart pub add crossly",
+      "import": null,
+      "modelsIn": null
+    },
+    "buyer": {
+      "package": "crossly_buyer",
+      "url": "https://pub.dev/packages/crossly_buyer",
+      "install": "dart pub add crossly_buyer",
+      "import": null,
+      "modelsIn": null
+    }
+  }
+}

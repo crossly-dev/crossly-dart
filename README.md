@@ -81,6 +81,12 @@ try {
 Verify the raw bytes, not a re-serialised body. `webhooks/` holds the same verifier on its own, with the shared
 test vectors every language's port is checked against on each build.
 
+## Reference documentation
+
+Every API class, method and parameter of both packages, with an example per call, is at
+[crossly-dart.readthedocs.io](https://crossly-dart.readthedocs.io/). It is rebuilt from this repository on every release.
+Guides and the HTTP API itself are in the [Crossly docs](https://crossly.net/docs).
+
 ## Retries, timeouts, pagination
 
 `Crossly(token, …)` takes `timeout` (30 s per attempt), `maxRetries` (3), `initialBackoff` / `maxBackoff`
